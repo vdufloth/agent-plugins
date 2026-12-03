@@ -44,7 +44,7 @@ and limitations.
 | `code-style` | Implicit or explicit | Applies language-agnostic conventions for code size, naming, types, dependencies, tests, formatting, and logging. |
 | `devils-advocate` | Explicit only in Claude and Codex | Iteratively stress-tests and hardens a plan or design document, with a serial fallback when isolated reviewers are unavailable. |
 | `humanizer` | Implicit or explicit | Rewrites AI-sounding prose in the writer's voice without changing its facts or meaning. |
-| `review-current-work` | Implicit or explicit | Reviews all branch commits for architecture, project-pattern fit, security, performance, and missing tests. |
+| `review-current-work` | Implicit or explicit | Reviews all branch commits for architecture, project-pattern fit, security, performance, and test gaps in critical paths and business rules. |
 
 <!-- skill-catalog:end -->
 
