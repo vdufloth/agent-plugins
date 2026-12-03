@@ -1,6 +1,6 @@
 ---
 name: review-current-work
-description: Senior tech lead review of all new commits on the current branch. Audits architecture, code-pattern fit, security, performance, and missing unit-test coverage. Use when the user asks to review the current branch, review recent work, audit commits before opening a PR, or invokes /review-current-work.
+description: Senior tech lead review of all new commits on the current branch. Audits architecture, code-pattern fit, security, performance, and test gaps in critical paths and business rules. Use when the user asks to review the current branch, review recent work, audit commits before opening a PR, or invokes /review-current-work.
 ---
 
 Act as a senior tech lead reviewing every new commit on the current branch (commits not yet on the base branch). Produce an actionable review, not a summary.
@@ -32,11 +32,11 @@ For each finding, output: **file:line — problem — suggested fix**. One findi
 2. **Project pattern fit** — naming, layering, error-handling style, logging conventions, dependency-injection style, test layout. Compare against neighboring files, not generic best practice.
 3. **Security** — input validation at boundaries, authn/authz checks, secret handling, SSRF/SQLi/XSS/path-traversal/command-injection surfaces, unsafe deserialization, dependency risk introduced by this branch.
 4. **Performance** — N+1 queries, accidental quadratic loops, missing indexes implied by new queries, sync I/O on hot paths, unnecessary allocations in tight loops, missing pagination/streaming for unbounded inputs.
-5. **Missing unit tests** — for each new/changed function or branch added by these commits, name the test that should exist and does not. Cover happy path, error path, and at least one edge case per function. Skip tests that already exist.
+5. **Test gaps** — recommend a test only where a regression would be costly or silent: business rules and domain invariants, money/permission/data-integrity paths, non-obvious branching, error handling that could fail silently, and bugs fixed by these commits. For each, name the case and the failure it would catch. Do not ask for tests of trivial code (getters, pass-through wrappers, wiring, config, framework behavior), of behavior already covered by a higher-level test, or of the same rule a second time. Prefer one test per business rule over one per function. No recommendation is a valid result. Also flag tests added in the diff that assert implementation details or duplicate existing coverage — those are candidates to remove.
 
 ## Output shape
 
-Lead with a 2–4 line verdict (`ship`, `ship with fixes`, or `block`) and the top three risks. Then sections for each dimension above. Then a checklist of recommended tests, each one line: `path/to/file::function — case to cover`.
+Lead with a 2–4 line verdict (`ship`, `ship with fixes`, or `block`) and the top three risks. Then sections for each dimension above. Then a checklist of tests worth adding, most critical first, each one line: `path/to/file::function — case to cover — what breaks without it`. Omit the checklist if there are none.
 
 Skip dimensions with no findings rather than padding with "looks good".
 

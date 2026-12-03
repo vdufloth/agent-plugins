@@ -7,7 +7,7 @@
     "url": "https://github.com/vdufloth"
   },
   "metadata": {
-    "version": "0.6.0",
+    "version": "0.6.1",
     "pluginRoot": "./plugins"
   },
   "plugins": [

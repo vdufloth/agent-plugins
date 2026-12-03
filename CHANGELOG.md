@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 - 2026-12-03
+
+- Narrowed the test dimension of `review-current-work`: it now recommends
+  tests only for critical paths and business rules instead of a happy-path,
+  error-path, and edge-case test for every changed function, and flags
+  brittle or duplicate tests added by the branch.
+
 ## 0.6.0 - 2026-09-20
 
 - Renamed the public repository from `vdufloth/claude-plugins` to
